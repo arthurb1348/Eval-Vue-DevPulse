@@ -1,8 +1,9 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useCveFeed } from './composables/useCveFeed.js'
+import CveCard from './components/CveCard.vue'
 
-const { cves, pinnedIds } = useCveFeed()
+const { cves, pinnedIds, togglePin } = useCveFeed()
 
 const search = ref('')
 const selectedSeverity = ref('Toutes')
@@ -98,6 +99,17 @@ function resetFilters() {
       <button type="button" @click="resetFilters">
         Réinitialiser les filtres
       </button>
+    </section>
+    <section v-else>
+      <h2>Vulnérabilités</h2>
+
+      <CveCard
+        v-for="cve in filteredCves"
+        :key="cve.id"
+        :cve="cve"
+        :pinned="pinnedIds.includes(cve.id)"
+        @toggle-pin="togglePin"
+      />
     </section>
   </main>
 </template>
