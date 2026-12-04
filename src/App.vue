@@ -42,6 +42,13 @@ const criticalCount = computed(() => {
 const pinnedCount = computed(() => {
   return cves.value.filter((cve) => pinnedIds.value.includes(cve.id)).length
 })
+
+function resetFilters() {
+  search.value = ''
+  selectedSeverity.value = 'Toutes'
+  selectedStack.value = 'Toutes'
+  onlyPinned.value = false
+}
 </script>
 
 <template>
@@ -84,6 +91,13 @@ const pinnedCount = computed(() => {
         <input v-model="onlyPinned" type="checkbox" />
         Afficher uniquement les CVE à patcher
       </label>
+    </section>
+    <section v-if="filteredCves.length === 0">
+      <h2>Aucun résultat</h2>
+      <p>Aucune CVE ne correspond aux filtres sélectionnés.</p>
+      <button type="button" @click="resetFilters">
+        Réinitialiser les filtres
+      </button>
     </section>
   </main>
 </template>
