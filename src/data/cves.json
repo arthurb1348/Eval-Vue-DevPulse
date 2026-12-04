@@ -1,64 +1,73 @@
 [
     {
-        "id": "DEMO-001",
+        "id": "CVE-2026-10419",
         "title": "Balisage injecté dans un commentaire",
-        "stack": "Vue",
         "cvss": 6.1,
-        "description": "Un commentaire contient du balisage inattendu : <script>/* test XSS DevPulse */</script>."
-    },
-    {
-        "id": "DEMO-002",
-        "title": "Informations de diagnostic visibles",
         "stack": "Vue",
+        "description": "Un commentaire contient du balisage inattendu : <script>/* test XSS DevPulse */</script>.",
+        "publishedAt": "2026-11-10"
+    },
+    {
+        "id": "CVE-2026-10420",
+        "title": "Informations de diagnostic visibles",
         "cvss": 3.5,
-        "description": "Une page d’erreur affiche des informations internes sur l’application."
+        "stack": "Vue",
+        "description": "Une page d’erreur affiche des informations internes sur l’application.",
+        "publishedAt": "2026-11-11"
     },
     {
-        "id": "DEMO-003",
-        "title": "Contrôle d’accès manquant sur une route",
-        "stack": "Node.js",
+        "id": "CVE-2026-10421",
+        "title": "Prototype Pollution in JSON parser middleware",
         "cvss": 9.8,
-        "description": "Une route d’administration accepte des requêtes sans vérifier les droits."
-    },
-    {
-        "id": "DEMO-004",
-        "title": "Taille des fichiers envoyés sans limite",
         "stack": "Node.js",
+        "description": "Unauthenticated attackers can inject arbitrary object properties via crafted JSON payloads leading to Remote Code Execution.",
+        "publishedAt": "2026-11-12"
+    },
+    {
+        "id": "CVE-2026-10422",
+        "title": "Taille des fichiers envoyés sans limite",
         "cvss": 7.5,
-        "description": "Le service accepte des fichiers dont la taille peut saturer l’espace disque."
+        "stack": "Node.js",
+        "description": "Le service accepte des fichiers dont la taille peut saturer l’espace disque.",
+        "publishedAt": "2026-11-13"
     },
     {
-        "id": "DEMO-005",
+        "id": "CVE-2026-10423",
         "title": "Secret présent dans une image",
-        "stack": "Docker",
         "cvss": 8.1,
-        "description": "Une image de démonstration contient un jeton qui aurait dû rester privé."
-    },
-    {
-        "id": "DEMO-006",
-        "title": "Droits excessifs sur un volume",
         "stack": "Docker",
+        "description": "Une image de démonstration contient un jeton qui aurait dû rester privé.",
+        "publishedAt": "2026-11-14"
+    },
+    {
+        "id": "CVE-2026-10424",
+        "title": "Droits excessifs sur un volume",
         "cvss": 5.4,
-        "description": "Un conteneur peut modifier un volume destiné à la consultation."
+        "stack": "Docker",
+        "description": "Un conteneur peut modifier un volume destiné à la consultation.",
+        "publishedAt": "2026-11-15"
     },
     {
-        "id": "DEMO-007",
+        "id": "CVE-2026-10425",
         "title": "Droits excessifs du compte de lecture",
-        "stack": "SQL",
         "cvss": 8.8,
-        "description": "Le compte utilisé pour les rapports peut aussi supprimer des enregistrements."
-    },
-    {
-        "id": "DEMO-008",
-        "title": "Données sensibles dans les journaux",
         "stack": "SQL",
-        "cvss": 4.3,
-        "description": "Les journaux de requêtes conservent des données personnelles en clair."
+        "description": "Le compte utilisé pour les rapports peut aussi supprimer des enregistrements.",
+        "publishedAt": "2026-11-16"
     },
     {
-        "id": "DEMO-009",
+        "id": "CVE-2026-10426",
+        "title": "Données sensibles dans les journaux",
+        "cvss": 4.3,
+        "stack": "SQL",
+        "description": "Les journaux de requêtes conservent des données personnelles en clair.",
+        "publishedAt": "2026-11-17"
+    },
+    {
+        "id": "CVE-2026-10427",
         "title": "Alerte importée depuis un ancien outil",
+        "cvss": 12,
         "stack": null,
-        "cvss": 12
+        "publishedAt": "2026-11-18"
     }
 ]

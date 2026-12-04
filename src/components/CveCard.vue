@@ -1,12 +1,24 @@
 <script setup>
 import { computed } from 'vue'
+import { isCveId } from '../composables/useCveFeed.js'
+import { isDisplayableCve } from '../utils/cveValidation.js'
 
 const props = defineProps({
-    cve: { type: Object, required: true },
-    pinned: { type: Boolean, required: true },
+    cve: {
+        type: Object,
+        required: true,
+        validator: isDisplayableCve,
+    },
+    pinned: {
+        type: Boolean,
+        required: true,
+        validator: (value) => typeof value === 'boolean',
+    },
 })
 
-const emit = defineEmits(['toggle-pin'])
+const emit = defineEmits({
+    'toggle-pin': isCveId,
+})
 
 const severity = computed(() => {
     if (props.cve.cvss >= 9) return 'Critique'

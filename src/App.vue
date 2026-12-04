@@ -2,8 +2,20 @@
 import { computed, ref } from 'vue'
 import { useCveFeed } from './composables/useCveFeed.js'
 import CveCard from './components/CveCard.vue'
+import CveForm from './components/CveForm.vue'
 
 const { cves, pinnedIds, togglePin } = useCveFeed()
+
+const existingIds = computed(() => cves.value.map((cve) => cve.id))
+
+function addCve(cve) {
+  const publishedAt = new Date().toISOString().slice(0, 10)
+
+  cves.value.unshift({
+    ...cve,
+    publishedAt,
+  })
+}
 
 const search = ref('')
 const selectedSeverity = ref('Toutes')
@@ -55,6 +67,7 @@ function resetFilters() {
 <template>
   <main>
     <h1>DevPulse</h1>
+    <CveForm :existing-ids="existingIds" @add-cve="addCve" />
 
     <section>
       <h2>Vue d’ensemble</h2>
@@ -88,10 +101,8 @@ function resetFilters() {
         <option>Autre</option>
       </select>
 
-      <label>
-        <input v-model="onlyPinned" type="checkbox" />
-        Afficher uniquement les CVE à patcher
-      </label>
+      <input id="only-pinned" v-model="onlyPinned" type="checkbox" />
+      <label for="only-pinned">Afficher uniquement les CVE à patcher</label>
     </section>
     <section v-if="filteredCves.length === 0">
       <h2>Aucun résultat</h2>

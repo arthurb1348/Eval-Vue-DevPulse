@@ -1,7 +1,11 @@
 import { ref, watch } from 'vue'
 import rawCves from '../data/cves.json'
 
-const ALLOWED_STACKS = ['Vue', 'Node.js', 'Docker', 'SQL', 'Autre']
+export const ALLOWED_STACKS = ['Vue', 'Node.js', 'Docker', 'SQL', 'Autre']
+
+export function isCveId(value) {
+    return typeof value === 'string' && /^CVE-\d{4}-\d{5}$/.test(value)
+}
 
 export function normalizeCveItem(item) {
     if (item === null || typeof item !== 'object' || Array.isArray(item)) {
@@ -11,9 +15,7 @@ export function normalizeCveItem(item) {
     const id = typeof item.id === 'string' ? item.id.trim() : ''
     const title = typeof item.title === 'string' ? item.title.trim() : ''
 
-    if (id === '' || title === '') {
-        return null
-    }
+    if (!isCveId(id) || title === '') return null
 
     const isValidCvss = Number.isFinite(item.cvss) && item.cvss >= 0 && item.cvss <= 10
     const cvss = isValidCvss ? item.cvss : 0
@@ -24,8 +26,14 @@ export function normalizeCveItem(item) {
             ? item.description.trim()
             : 'Aucune description disponible.'
 
-    return { id, title, stack, cvss, description }
-}
+    const cve = { id, title, cvss, stack, description }
+
+    if (typeof item.publishedAt === 'string') {
+        cve.publishedAt = item.publishedAt
+    }
+
+    return cve
+    }
 
 const STORAGE_KEY = 'devpulse-pinned-ids'
 
