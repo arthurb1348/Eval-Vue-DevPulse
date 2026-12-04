@@ -1,3 +1,6 @@
+import { ref, watch } from 'vue'
+import rawCves from '../data/cves.json'
+
 const ALLOWED_STACKS = ['Vue', 'Node.js', 'Docker', 'SQL', 'Autre']
 
 export function normalizeCveItem(item) {
@@ -13,7 +16,6 @@ export function normalizeCveItem(item) {
     }
 
     const isValidCvss = Number.isFinite(item.cvss) && item.cvss >= 0 && item.cvss <= 10
-
     const cvss = isValidCvss ? item.cvss : 0
     const stack = ALLOWED_STACKS.includes(item.stack) ? item.stack : 'Autre'
 
@@ -23,4 +25,49 @@ export function normalizeCveItem(item) {
             : 'Aucune description disponible.'
 
     return { id, title, stack, cvss, description }
+}
+
+const STORAGE_KEY = 'devpulse-pinned-ids'
+
+function loadPinnedIds() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY)
+
+        if (saved === null) return []
+
+        const ids = JSON.parse(saved)
+
+        if (!Array.isArray(ids)) return []
+
+        const areIdsValid = ids.every((id) => typeof id === 'string' && id.trim() !== '')
+        return areIdsValid ? ids : []
+    } catch {
+        return []
+    }
+}
+
+const pinnedIds = ref(loadPinnedIds())
+
+watch(pinnedIds, (ids) => {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(ids))
+    } catch {}
+})
+
+export function useCveFeed() {
+    const normalizedCves = rawCves
+        .map(normalizeCveItem)
+        .filter((cve) => cve !== null)
+
+    const cves = ref(normalizedCves)
+
+    function togglePin(id) {
+        if (pinnedIds.value.includes(id)) {
+            pinnedIds.value = pinnedIds.value.filter((pinnedId) => pinnedId !== id)
+        } else {
+            pinnedIds.value = [...pinnedIds.value, id]
+        }
+    }
+
+    return { cves, pinnedIds, togglePin }
 }
