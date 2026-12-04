@@ -4,7 +4,19 @@ import { useCveFeed } from './composables/useCveFeed.js'
 import CveCard from './components/CveCard.vue'
 import CveForm from './components/CveForm.vue'
 
-const { cves, pinnedIds, togglePin } = useCveFeed()
+const {
+  cves,
+  pinnedIds,
+  togglePin,
+  search,
+  selectedSeverity,
+  selectedStack,
+  onlyPinned,
+  filteredCves,
+  displayedCount,
+  criticalCount,
+  pinnedCount,
+} = useCveFeed()
 
 const existingIds = computed(() => cves.value.map((cve) => cve.id))
 
@@ -16,45 +28,6 @@ function addCve(cve) {
     publishedAt,
   })
 }
-
-const search = ref('')
-const selectedSeverity = ref('Toutes')
-const selectedStack = ref('Toutes')
-const onlyPinned = ref(false)
-
-const filteredCves = computed(() => {
-  const query = search.value.trim().toLowerCase()
-
-  return cves.value.filter((cve) => {
-    const matchesSearch =
-      cve.id.toLowerCase().includes(query) ||
-      cve.title.toLowerCase().includes(query)
-
-    const matchesSeverity =
-      selectedSeverity.value === 'Toutes' ||
-      (selectedSeverity.value === 'Critique' && cve.cvss >= 9) ||
-      (selectedSeverity.value === 'Élevée' && cve.cvss >= 7 && cve.cvss < 9) ||
-      (selectedSeverity.value === 'Modérée' && cve.cvss < 7)
-
-    const matchesStack =
-      selectedStack.value === 'Toutes' || cve.stack === selectedStack.value
-
-    const matchesPinned =
-      !onlyPinned.value || pinnedIds.value.includes(cve.id)
-
-    return matchesSearch && matchesSeverity && matchesStack && matchesPinned
-  })
-})
-
-const displayedCount = computed(() => filteredCves.value.length)
-
-const criticalCount = computed(() => {
-  return cves.value.filter((cve) => cve.cvss >= 9).length
-})
-
-const pinnedCount = computed(() => {
-  return cves.value.filter((cve) => pinnedIds.value.includes(cve.id)).length
-})
 
 function resetFilters() {
   search.value = ''
