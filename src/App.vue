@@ -1,10 +1,39 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useCveFeed } from './composables/useCveFeed.js'
 
 const { cves, pinnedIds } = useCveFeed()
 
-const displayedCount = computed(() => cves.value.length)
+const search = ref('')
+const selectedSeverity = ref('Toutes')
+const selectedStack = ref('Toutes')
+const onlyPinned = ref(false)
+
+const filteredCves = computed(() => {
+  const query = search.value.trim().toLowerCase()
+
+  return cves.value.filter((cve) => {
+    const matchesSearch =
+      cve.id.toLowerCase().includes(query) ||
+      cve.title.toLowerCase().includes(query)
+
+    const matchesSeverity =
+      selectedSeverity.value === 'Toutes' ||
+      (selectedSeverity.value === 'Critique' && cve.cvss >= 9) ||
+      (selectedSeverity.value === 'Élevée' && cve.cvss >= 7 && cve.cvss < 9) ||
+      (selectedSeverity.value === 'Modérée' && cve.cvss < 7)
+
+    const matchesStack =
+      selectedStack.value === 'Toutes' || cve.stack === selectedStack.value
+
+    const matchesPinned =
+      !onlyPinned.value || pinnedIds.value.includes(cve.id)
+
+    return matchesSearch && matchesSeverity && matchesStack && matchesPinned
+  })
+})
+
+const displayedCount = computed(() => filteredCves.value.length)
 
 const criticalCount = computed(() => {
   return cves.value.filter((cve) => cve.cvss >= 9).length
@@ -26,6 +55,35 @@ const pinnedCount = computed(() => {
         <li>CVE critiques : {{ criticalCount }}</li>
         <li>À patcher : {{ pinnedCount }}</li>
       </ul>
+    </section>
+    <section>
+      <h2>Filtres</h2>
+
+      <label for="cve-search">Rechercher par identifiant ou titre</label>
+      <input id="cve-search" v-model="search" type="search" />
+
+      <label for="cve-severity">Sévérité</label>
+      <select id="cve-severity" v-model="selectedSeverity">
+        <option>Toutes</option>
+        <option>Critique</option>
+        <option>Élevée</option>
+        <option>Modérée</option>
+      </select>
+
+      <label for="cve-stack">Stack</label>
+      <select id="cve-stack" v-model="selectedStack">
+        <option>Toutes</option>
+        <option>Vue</option>
+        <option>Node.js</option>
+        <option>Docker</option>
+        <option>SQL</option>
+        <option>Autre</option>
+      </select>
+
+      <label>
+        <input v-model="onlyPinned" type="checkbox" />
+        Afficher uniquement les CVE à patcher
+      </label>
     </section>
   </main>
 </template>
