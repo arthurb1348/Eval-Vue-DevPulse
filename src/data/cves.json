@@ -1,0 +1,64 @@
+[
+    {
+        "id": "DEMO-001",
+        "title": "Balisage injecté dans un commentaire",
+        "stack": "Vue",
+        "cvss": 6.1,
+        "description": "Un commentaire contient du balisage inattendu : <script>/* test XSS DevPulse */</script>."
+    },
+    {
+        "id": "DEMO-002",
+        "title": "Informations de diagnostic visibles",
+        "stack": "Vue",
+        "cvss": 3.5,
+        "description": "Une page d’erreur affiche des informations internes sur l’application."
+    },
+    {
+        "id": "DEMO-003",
+        "title": "Contrôle d’accès manquant sur une route",
+        "stack": "Node.js",
+        "cvss": 9.8,
+        "description": "Une route d’administration accepte des requêtes sans vérifier les droits."
+    },
+    {
+        "id": "DEMO-004",
+        "title": "Taille des fichiers envoyés sans limite",
+        "stack": "Node.js",
+        "cvss": 7.5,
+        "description": "Le service accepte des fichiers dont la taille peut saturer l’espace disque."
+    },
+    {
+        "id": "DEMO-005",
+        "title": "Secret présent dans une image",
+        "stack": "Docker",
+        "cvss": 8.1,
+        "description": "Une image de démonstration contient un jeton qui aurait dû rester privé."
+    },
+    {
+        "id": "DEMO-006",
+        "title": "Droits excessifs sur un volume",
+        "stack": "Docker",
+        "cvss": 5.4,
+        "description": "Un conteneur peut modifier un volume destiné à la consultation."
+    },
+    {
+        "id": "DEMO-007",
+        "title": "Droits excessifs du compte de lecture",
+        "stack": "SQL",
+        "cvss": 8.8,
+        "description": "Le compte utilisé pour les rapports peut aussi supprimer des enregistrements."
+    },
+    {
+        "id": "DEMO-008",
+        "title": "Données sensibles dans les journaux",
+        "stack": "SQL",
+        "cvss": 4.3,
+        "description": "Les journaux de requêtes conservent des données personnelles en clair."
+    },
+    {
+        "id": "DEMO-009",
+        "title": "Alerte importée depuis un ancien outil",
+        "stack": null,
+        "cvss": 12
+    }
+]
